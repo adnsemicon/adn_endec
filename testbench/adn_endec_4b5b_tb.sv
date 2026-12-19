@@ -72,22 +72,22 @@ module adn_endec_4b5b_tb;
 
       if (encode_err) begin
         $display("FAIL 4b5b encode_err data=%01h", data);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decode_err) begin
         $display("FAIL 4b5b decode_err code=%05b", encoded_code);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decoded_data != data) begin
         $display("FAIL 4b5b decoded data mismatch code=%05b got=%01h exp=%01h", encoded_code,
                  decoded_data, data);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
     end
   endtask
@@ -105,27 +105,27 @@ module adn_endec_4b5b_tb;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL 4b5b all-zero symbol should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     invalid_code = 5'b00001;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL 4b5b symbol 00001 should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     invalid_code = 5'b11111;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL 4b5b symbol 11111 should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     $display("4b5b encoder/decoder self-check passed");

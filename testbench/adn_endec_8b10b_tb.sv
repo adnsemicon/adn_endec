@@ -126,90 +126,90 @@ module adn_endec_8b10b_tb;
 
       if (encode_err) begin
         $display("FAIL encode_err data=%02h k=%0d rd=%0d", data, is_k, rd_positive);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decode_err) begin
         $display("FAIL decode_err code=%010b", encoded_code);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (disparity_err) begin
         $display("FAIL unexpected disparity_err code=%010b", encoded_code);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decoded_data != data) begin
         $display("FAIL decoded data mismatch code=%010b got=%02h exp=%02h", encoded_code,
                  decoded_data, data);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decoded_k != is_k) begin
         $display("FAIL decoded K mismatch code=%010b got=%0d exp=%0d", encoded_code, decoded_k,
                  is_k);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decoded_rd != encoded_rd) begin
         $display("FAIL decoded RD mismatch code=%010b got=%0d exp=%0d", encoded_code, decoded_rd,
                  encoded_rd);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
 
       if (!opposite_encode_err && (opposite_code != encoded_code)) begin
         if (opposite_decode_err) begin
           $display("FAIL opposite-RD decode_err code=%010b", encoded_code);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
         if (!opposite_disparity_err) begin
           $display("FAIL missing opposite-RD disparity_err code=%010b", encoded_code);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
         if (opposite_decoded_data != data) begin
           $display("FAIL opposite-RD data mismatch code=%010b got=%02h exp=%02h", encoded_code,
                    opposite_decoded_data, data);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
         if (opposite_decoded_k != is_k) begin
           $display("FAIL opposite-RD K mismatch code=%010b got=%0d exp=%0d", encoded_code,
                    opposite_decoded_k, is_k);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
         if (opposite_decoded_rd != encoded_rd) begin
           $display("FAIL opposite-RD RD mismatch code=%010b got=%0d exp=%0d", encoded_code,
                    opposite_decoded_rd, encoded_rd);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
       end else begin
         if (opposite_decode_err) begin
           $display("FAIL balanced symbol decode_err code=%010b", encoded_code);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
         if (opposite_disparity_err) begin
           $display("FAIL balanced symbol disparity_err code=%010b", encoded_code);
-          note_case(0);
+          `NOTE_CASE(0)
         end else begin
-          note_case(1);
+          `NOTE_CASE(1)
         end
       end
     end
@@ -251,9 +251,9 @@ module adn_endec_8b10b_tb;
     #1;
     if (!encode_err) begin
       $display("FAIL invalid K character should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     stimulus_rd = 1'b1;
@@ -262,9 +262,9 @@ module adn_endec_8b10b_tb;
     #1;
     if (encode_err) begin
       $display("FAIL data byte 00 should encode cleanly");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     invalid_code = 10'b0000000000;
@@ -272,9 +272,9 @@ module adn_endec_8b10b_tb;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL all-zero 10b symbol should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     $display("8b10b encoder/decoder self-check passed");

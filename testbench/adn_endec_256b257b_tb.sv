@@ -83,35 +83,35 @@ module adn_endec_256b257b_tb;
 
       if (enc_header_err) begin
         $display("FAIL 256b257b encoder header_err should remain low sync_bit=%b", sync_bit);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_header_err) begin
         $display("FAIL 256b257b decoder header_err should remain low sync_bit=%b", sync_bit);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_payload_out != payload) begin
         $display("FAIL 256b257b payload mismatch");
         $display("  exp=%064h", payload);
         $display("  got=%064h", dec_payload_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_sync_bit_out != sync_bit) begin
         $display("FAIL 256b257b sync bit mismatch exp=%b got=%b", sync_bit, dec_sync_bit_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_state_out != enc_state_out) begin
         $display("FAIL 256b257b state mismatch exp=%06h got=%06h", enc_state_out, dec_state_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
 
       tx_state = enc_state_out;

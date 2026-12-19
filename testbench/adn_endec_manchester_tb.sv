@@ -102,28 +102,28 @@ module adn_endec_manchester_tb;
 
       if (decode_err) begin
         $display("FAIL Manchester decode_err payload=%02h", payload);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (decoded_data != payload) begin
         $display("FAIL Manchester decoded mismatch exp=%02h got=%02h", payload, decoded_data);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (inverted_decode_err) begin
         $display("FAIL inverted Manchester decode_err payload=%02h", payload);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (inverted_decoded_data != payload) begin
         $display("FAIL inverted Manchester decoded mismatch exp=%02h got=%02h", payload,
                  inverted_decoded_data);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
     end
   endtask
@@ -139,30 +139,30 @@ module adn_endec_manchester_tb;
 
     if (code_out != 16'h5555) begin
       $display("FAIL Manchester zero encoding exp=5555 got=%04h", code_out);
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
     if (inverted_code_out != 16'hAAAA) begin
       $display("FAIL inverted Manchester zero encoding exp=AAAA got=%04h", inverted_code_out);
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     data_in = {DATA_W{1'b1}};
     #1;
     if (code_out != 16'hAAAA) begin
       $display("FAIL Manchester ones encoding exp=AAAA got=%04h", code_out);
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
     if (inverted_code_out != 16'h5555) begin
       $display("FAIL inverted Manchester ones encoding exp=5555 got=%04h", inverted_code_out);
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     for (value = 0; value < 256; value = value + 1) begin
@@ -173,27 +173,27 @@ module adn_endec_manchester_tb;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL Manchester all-zero line code should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     invalid_code_in = 16'hFFFF;
     #1;
     if (!invalid_decode_err) begin
       $display("FAIL Manchester all-one line code should raise code_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     invalid_code_in = 16'h56A9;
     #1;
     if (invalid_decode_err) begin
       $display("FAIL Manchester mixed valid line code should decode cleanly");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     $display("Manchester encoder/decoder self-check passed");

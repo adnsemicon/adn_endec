@@ -48,9 +48,9 @@ module adn_endec_aes128_tb;
         $display("FAIL AES-128 encrypt vector mismatch");
         $display("  exp=%032h", cipher_exp);
         $display("  got=%032h", ciphertext_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
 
       ciphertext_in = cipher_exp;
@@ -59,9 +59,9 @@ module adn_endec_aes128_tb;
         $display("FAIL AES-128 decrypt vector mismatch");
         $display("  exp=%032h", plain);
         $display("  got=%032h", plaintext_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
     end
   endtask
@@ -79,9 +79,9 @@ module adn_endec_aes128_tb;
         $display("FAIL AES-128 roundtrip mismatch");
         $display("  exp=%032h", plain);
         $display("  got=%032h", plaintext_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
     end
   endtask

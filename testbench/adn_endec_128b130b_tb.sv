@@ -86,35 +86,35 @@ module adn_endec_128b130b_tb;
 
       if (enc_header_err != ((sync_header != 2'b01) && (sync_header != 2'b10))) begin
         $display("FAIL 128b130b encoder header_err mismatch header=%b", sync_header);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_header_err != ((sync_header != 2'b01) && (sync_header != 2'b10))) begin
         $display("FAIL 128b130b decoder header_err mismatch header=%b", sync_header);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_payload_out != payload) begin
         $display("FAIL 128b130b payload mismatch");
         $display("  exp=%032h", payload);
         $display("  got=%032h", dec_payload_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_sync_header_out != sync_header) begin
         $display("FAIL 128b130b header mismatch exp=%b got=%b", sync_header, dec_sync_header_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
       if (dec_state_out != enc_state_out) begin
         $display("FAIL 128b130b state mismatch exp=%06h got=%06h", enc_state_out, dec_state_out);
-        note_case(0);
+        `NOTE_CASE(0)
       end else begin
-        note_case(1);
+        `NOTE_CASE(1)
       end
 
       tx_state = enc_state_out;
@@ -145,17 +145,17 @@ module adn_endec_128b130b_tb;
 
     if (!dec_header_err) begin
       $display("FAIL 128b130b corrupted header should raise header_err");
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
     if (dec_payload_out != saved_valid_payload) begin
       $display("FAIL 128b130b corrupted-header payload mismatch");
       $display("  exp=%032h", saved_valid_payload);
       $display("  got=%032h", dec_payload_out);
-      note_case(0);
+      `NOTE_CASE(0)
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
     end
 
     $display("128b130b encoder/decoder self-check passed");
