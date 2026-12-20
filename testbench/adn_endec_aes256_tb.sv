@@ -18,7 +18,6 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_aes256_tb;
 
-  `include "vip/adn_common_tb_headers.sv"
 
   logic [127:0] plaintext_in;
   logic [127:0] ciphertext_in;

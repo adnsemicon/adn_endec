@@ -18,8 +18,6 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_64b66b_tb;
 
-  // bring in the testbench essentials functions and macros
-  `include "vip/adn_common_tb_headers.sv"
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // SIGNALS

@@ -18,8 +18,6 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_manchester_tb;
 
-  // bring in the testbench essentials functions and macros
-  `include "vip/adn_common_tb_headers.sv"
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // LOCALPARAMS
