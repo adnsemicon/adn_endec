@@ -18,6 +18,7 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_aes128_tb;
 
+  `TESTBENCH_SETUP
 
   logic [127:0] plaintext_in;
   logic [127:0] ciphertext_in;

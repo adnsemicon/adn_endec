@@ -18,6 +18,7 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_8b10b_tb;
 
+  `TESTBENCH_SETUP
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // SIGNALS

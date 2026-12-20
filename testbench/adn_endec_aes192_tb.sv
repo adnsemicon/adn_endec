@@ -18,6 +18,7 @@ See LICENSE file in the project root for full license information
 
 module adn_endec_aes192_tb;
 
+  `TESTBENCH_SETUP
 
   logic [127:0] plaintext_in;
   logic [127:0] ciphertext_in;
@@ -90,9 +91,9 @@ module adn_endec_aes192_tb;
     ciphertext_in = '0;
     key_in        = '0;
 
-    check_known_vector(
-        128'h00112233445566778899AABBCCDDEEFF, 192'h000102030405060708090A0B0C0D0E0F1011121314151617,
-        128'hDDA97CA4864CDFE06EAF70A0EC0D7191);
+    check_known_vector(128'h00112233445566778899AABBCCDDEEFF,
+                       192'h000102030405060708090A0B0C0D0E0F1011121314151617,
+                       128'hDDA97CA4864CDFE06EAF70A0EC0D7191);
 
     check_roundtrip(128'h00000000000000000000000000000000,
                     192'h000102030405060708090A0B0C0D0E0F1011121314151617);
