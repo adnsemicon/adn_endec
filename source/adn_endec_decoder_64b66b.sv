@@ -17,7 +17,7 @@ The `adn_endec_decoder_64b66b` module is used to decode 66-bit blocks into 64-bi
 
 Author : Foez Ahmed (foez.official@gmail.com)
 This file is part of adnsemicon/adn_endec
-Copyright (c) 2026 ADN Semiconductors
+Copyright (c) 2027 ADN Semiconductors
 Licensed under the MIT License
 See LICENSE file in the project root for full license information
 

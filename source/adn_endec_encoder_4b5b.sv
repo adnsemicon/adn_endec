@@ -12,7 +12,7 @@ To use this module, connect a 4-bit data bus to `data_in`. The module will outpu
 
 Author : Foez Ahmed (foez.official@gmail.com)
 This file is part of adnsemicon/adn_endec
-Copyright (c) 2026 ADN Semiconductors
+Copyright (c) 2027 ADN Semiconductors
 Licensed under the MIT License
 See LICENSE file in the project root for full license information
 
